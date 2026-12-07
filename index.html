@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>金門縣五鄉鎮古蹟探險總部｜國小五年級自學互動網站</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      background: linear-gradient(180deg, #fffbeb 0%, #f8fafc 45%, #eef2ff 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+    .hero {
+      background: linear-gradient(135deg, #b45309 0%, #0f766e 52%, #4338ca 100%);
+      color: #fff;
+      padding: 40px 20px 34px;
+      text-align: center;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.14);
+    }
+    .hero-inner { max-width: 960px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 5px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.9rem, 4.5vw, 2.7rem);
+    }
+    .hero p {
+      margin: 0 auto 20px;
+      max-width: 720px;
+      font-size: 1.05rem;
+      opacity: 0.95;
+    }
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 34px 20px 60px;
+    }
+    .section-title {
+      text-align: center;
+      margin: 0 0 8px;
+      font-size: 1.55rem;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      margin: 0 0 28px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      border: 3px solid var(--border);
+      transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12);
+    }
+    .c-jincheng:hover { border-color: #ea580c; }
+    .c-jinhu:hover { border-color: #d97706; }
+    .c-jinsha:hover { border-color: #0f766e; }
+    .c-jinning:hover { border-color: #2563eb; }
+    .c-lieyu:hover { border-color: #4338ca; }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .town-icon { font-size: 2.2rem; }
+    .pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .p-orange { background: #ffedd5; color: #c2410c; }
+    .p-amber { background: #fef3c7; color: #92400e; }
+    .p-teal { background: #ccfbf1; color: #115e59; }
+    .p-blue { background: #dbeafe; color: #1d4ed8; }
+    .p-indigo { background: #e0e7ff; color: #4338ca; }
+
+    .card h2 { margin: 2px 0 0; font-size: 1.38rem; }
+    .card-desc { margin: 0; color: var(--muted); font-size: 0.95rem; flex: 1; }
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .mini-tag {
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+    .card-footer {
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .progress-note { font-size: 0.84rem; color: #16a34a; }
+    .go-txt { color: #0f766e; }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">國小五年級社會・金門鄉土文化自學平台</div>
+      <h1>🏝️ 金門縣五鄉鎮古蹟探險總部</h1>
+      <p>歡迎小偵探！請選擇你想探索的金門鄉鎮，閱讀古蹟故事、破解建築密碼、玩記憶小遊戲並挑戰多元闖關測驗！</p>
+      <div class="stats-row">
+        <span class="stat-pill">🗺️ 5 大鄉鎮完整收錄</span>
+        <span class="stat-pill">🏛️ 47 處代表古蹟與史蹟</span>
+        <span class="stat-pill">🎯 7 種互動趣味測驗</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h2 class="section-title">請選擇要出發探險的鄉鎮</h2>
+    <p class="section-sub">點擊任一張鄉鎮卡片即可進入該區的互動學習與測驗網站</p>
+
+    <div class="grid">
+      <a class="card c-jincheng" href="jincheng.html">
+        <div class="card-top">
+          <span class="town-icon">🏰</span>
+          <span class="pill p-orange">10 座古蹟・約 20 分鐘</span>
+        </div>
+        <h2>金城鎮</h2>
+        <p class="card-desc">探索「臺閩第一坊」邱良功母節孝坊、明代文臺寶塔、虛江嘯臥碣群、金門朱子祠、酉堂別業、總兵署與得月樓。</p>
+        <div class="card-tags">
+          <span class="mini-tag">5 座國定古蹟</span>
+          <span class="mini-tag">5 座縣定古蹟</span>
+          <span class="mini-tag">10 張實景照</span>
+        </div>
+        <div class="card-footer">
+          <span class="progress-note" data-key="jincheng_monument_v2" data-total="10">準備出發</span>
+          <span class="go-txt">進入金城鎮 →</span>
+        </div>
+      </a>
+
+      <a class="card c-jinhu" href="jinhu.html">
+        <div class="card-top">
+          <span class="town-icon">🏛️</span>
+          <span class="pill p-amber">7 座古蹟・綜合挑戰</span>
+        </div>
+        <h2>金湖鎮</h2>
+        <p class="card-desc">認識國定古蹟瓊林蔡氏祠堂與黑色東椗島燈塔，還有北椗島燈塔、瓊林一門三節坊、太武山海印寺石門關與邱良功墓園。</p>
+        <div class="card-tags">
+          <span class="mini-tag">2 座國定古蹟</span>
+          <span class="mini-tag">5 座縣定古蹟</span>
+          <span class="mini-tag">5 種題型測驗</span>
+        </div>
+        <div class="card-footer">
+          <span class="progress-note" data-key="jinhu_monument_stamps_v1" data-total="7">準備出發</span>
+          <span class="go-txt">進入金湖鎮 →</span>
+        </div>
+      </a>
+
+      <a class="card c-jinsha" href="jinsha.html">
+        <div class="card-top">
+          <span class="town-icon">🌾</span>
+          <span class="pill p-teal">10 座古蹟・約 20 分鐘</span>
+        </div>
+        <h2>金沙鎮</h2>
+        <p class="card-desc">拜訪明代國定古蹟陳禎墓與陳健墓、陽翟陳禎恩榮坊、官澳龍鳳宮、王世傑古厝、觀德橋、西山前李氏家廟與睿友學校。</p>
+        <div class="card-tags">
+          <span class="mini-tag">2 座國定古蹟</span>
+          <span class="mini-tag">8 座縣定古蹟</span>
+          <span class="mini-tag">15 題 7 題型</span>
+        </div>
+        <div class="card-footer">
+          <span class="progress-note" data-key="jinsha_monument_v1" data-total="10">準備出發</span>
+          <span class="go-txt">進入金沙鎮 →</span>
+        </div>
+      </a>
+
+      <a class="card c-jinning" href="jinning.html">
+        <div class="card-top">
+          <span class="town-icon">🛡️</span>
+          <span class="pill p-blue">10 處文資・約 20 分鐘</span>
+        </div>
+        <h2>金寧鄉</h2>
+        <p class="card-desc">見證 1949 年彈孔滿佈的古寧頭北山古洋樓、振威第（李光顯故居）、古龍頭水尾塔、盤山翁氏家廟與金門雙乳山坑道。</p>
+        <div class="card-tags">
+          <span class="mini-tag">9 座縣定古蹟</span>
+          <span class="mini-tag">1 處歷史建築</span>
+          <span class="mini-tag">15 題 7 題型</span>
+        </div>
+        <div class="card-footer">
+          <span class="progress-note" data-key="jinning_monument_v1" data-total="10">準備出發</span>
+          <span class="go-txt">進入金寧鄉 →</span>
+        </div>
+      </a>
+
+      <a class="card c-lieyu" href="lieyu.html">
+        <div class="card-top">
+          <span class="town-icon">⛵</span>
+          <span class="pill p-indigo">10 處文資・約 20 分鐘</span>
+        </div>
+        <h2>烈嶼鄉（小金門）</h2>
+        <p class="card-desc">搭船探訪八百年歷史的東林宋代東井、免費教書的吳秀才厝、西方林天來洋樓、青岐蘭亭別墅、九宮坑道與八達樓子。</p>
+        <div class="card-tags">
+          <span class="mini-tag">6 座縣定古蹟</span>
+          <span class="mini-tag">戰地坑道與地標</span>
+          <span class="mini-tag">15 題 7 題型</span>
+        </div>
+        <div class="card-footer">
+          <span class="progress-note" data-key="lieyu_monument_v1" data-total="10">準備出發</span>
+          <span class="go-txt">進入烈嶼鄉 →</span>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <p>資料依據文化部「國家文化資產網」、金門縣文化局、金門國家公園公開資料彙整編寫｜國小五年級社會自學平台</p>
+  </footer>
+
+  <script>
+    document.querySelectorAll(".progress-note").forEach((el) => {
+      try {
+        const raw = localStorage.getItem(el.dataset.key);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        const count = Array.isArray(parsed) ? parsed.length : (parsed.stamps || []).length;
+        if (count > 0) {
+          el.textContent = `✓ 已集章 ${count} / ${el.dataset.total} 枚`;
+        }
+      } catch {}
+    });
+  </script>
+</body>
+</html>
